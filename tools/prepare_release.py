@@ -21,9 +21,14 @@ if not re.fullmatch(r'[A-Za-z0-9._-]+\.apk',args.apk.name): parser.error('APK fi
 expected=args.expected_cert.replace(':','').lower()
 if not re.fullmatch(r'[0-9a-f]{64}',expected): parser.error('Expected certificate must be a SHA-256 digest')
 verification=subprocess.run([str(args.build_tools/'apksigner'),'verify','--verbose','--print-certs',str(args.apk)],check=True,text=True,capture_output=True).stdout
-certificates=re.findall(r'Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F:]+)',verification)
-if [c.replace(':','').lower() for c in certificates] != [expected]: raise SystemExit('APK is not signed by the specified single authorized release certificate')
-if re.search(r'^Signer #\d+ certificate DN:.*Android Debug',verification,re.I|re.M): raise SystemExit('APK uses an Android debug certificate')
+# SDK 37 describes signers by scheme (e.g. V3.0 Signer), while older SDKs
+# use numbered signers. Require the exact singleton set of public digests.
+certificates={c.lower() for c in re.findall(r'certificate SHA-256 digest:[ \t]*([0-9a-fA-F]{64})[ \t]*$',verification,re.I|re.M)}
+subjects=re.findall(r'certificate DN:[ \t]*(.*)$',verification,re.I|re.M)
+print('Verified APK certificate SHA-256 digest(s): '+(', '.join(sorted(certificates)) or '(none)'))
+for subject in subjects: print('Verified APK public certificate subject: '+subject)
+if certificates != {expected}: raise SystemExit('APK is not signed by the specified single authorized release certificate')
+if re.search(r'CN\s*=\s*Android Debug',verification,re.I): raise SystemExit('APK uses an Android debug certificate')
 if not re.search(r'^Verified using v[23](?:\.1)? scheme .*: true$',verification,re.M): raise SystemExit('APK lacks signature scheme v2 or v3')
 badging=subprocess.run([str(args.build_tools/'aapt'),'dump','badging',str(args.apk)],check=True,text=True,capture_output=True).stdout
 identity=re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'",badging,re.M)
