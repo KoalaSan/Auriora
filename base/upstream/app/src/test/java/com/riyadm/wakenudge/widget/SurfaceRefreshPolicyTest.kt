@@ -156,7 +156,7 @@ class SurfaceRefreshPolicyTest {
         val base = nextAlarmPicture(model)
         assertFalse(base == nextAlarmPicture(model.copy(today = today.plusDays(1))))
         assertFalse(base == nextAlarmPicture(model.copy(settings = model.settings.copy(timeFormat = TimeFormat.H24))))
-        assertFalse(base == nextAlarmPicture(model.copy(settings = model.settings.copy(dynamicColor = false))))
+        assertFalse(base == nextAlarmPicture(model.copy(settings = model.settings.copy(dynamicColor = !model.settings.dynamicColor))))
         assertFalse(base == nextAlarmPicture(model, setting.copy(locale = Locale.GERMANY)))
         assertFalse(base == nextAlarmPicture(model, setting.copy(is24Hour = true)))
         assertFalse(base == nextAlarmPicture(model, setting.copy(zone = ZoneId.of("Asia/Dhaka"))))

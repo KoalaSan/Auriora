@@ -50,6 +50,7 @@ class BackupManager @Inject constructor(
     suspend fun export(includeHistory: Boolean): String {
         val current = store.read(includeHistory)
         val file = current.copy(
+            app = BackupFormat.APP_ID,
             appVersion = BuildConfig.VERSION_NAME,
             createdAt = time.nowMillis(),
             // A running stopwatch is a moment in time, and update-check state belongs to this installation: neither is configuration.

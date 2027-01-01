@@ -185,7 +185,7 @@
     <string name="about_tagline">A free, open-source alarm clock that gets you out of bed — and keeps your data to itself.</string>
     <string name="about_privacy">Privacy</string>
     <string name="about_offline">Works offline</string>
-    <string name="about_offline_body">Alarms, timers and everything else run on this phone. The only network feature is Updates, which you can switch off. Downloads require your confirmation.</string>
+    <string name="about_offline_body">Alarms, timers and everything else run on this phone. Auriora only goes online for optional update checks and update downloads you choose. You can switch checks off in Updates.</string>
     <string name="about_no_tracking">No ads, accounts or tracking</string>
     <string name="about_no_tracking_body">There is nothing to sign up for and nothing to pay. Your alarms and history stay on this phone, and the update check sends nothing about you.</string>
     <string name="about_permissions">Permissions only when needed</string>
@@ -206,7 +206,7 @@
     <string name="onboarding_missions_title">Missions, not mashing</string>
     <string name="onboarding_missions_body">Pick how hard each alarm is: Easy, Normal, Hard or No mercy. From Normal up, you finish a mission to stop it: a sum, a code in another room, a quick game. Change it on any alarm, any time it isn\'t about to ring.</string>
     <string name="onboarding_privacy_title">Private by design</string>
-    <string name="onboarding_privacy_body">No ads, no accounts, no tracking. Auriora only goes online for optional update checks (at most once an hour) and downloads you choose. Everything else stays on your phone.</string>
+    <string name="onboarding_privacy_body">No ads, no accounts, no tracking. Auriora only goes online for optional update checks (at most once an hour) and update downloads you choose. You can switch the automatic check off in About. Everything else stays on your phone.</string>
     <string name="onboarding_permissions_title">One last thing</string>
     <string name="onboarding_permissions_body">These make sure your alarm can wake you. You can change them later in Alarm health.</string>
     <string name="onboarding_perm_notifications">Notifications</string>

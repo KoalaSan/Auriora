@@ -58,7 +58,7 @@ class BackupManagerTest {
     @Test fun `export is pretty printed json carrying the format header`() = runTest {
         val json = BackupRig(Sample.file).manager.export(includeHistory = false)
         assertTrue("indented", json.lines().size > 20)
-        assertTrue(json.contains("\"app\": \"WakeNudge\""))
+        assertTrue(json.contains("\"app\": \"Auriora\""))
         assertTrue(json.contains("\"formatVersion\": 1"))
         assertTrue(json.contains("\"createdAt\""))
     }

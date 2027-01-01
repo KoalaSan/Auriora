@@ -91,7 +91,7 @@ class GithubReleaseClientTest {
         assertEquals("GET", connection.requestMethod)
         assertEquals("application/vnd.github+json", connection.sent["Accept"])
         assertEquals(GithubReleaseClient.USER_AGENT, connection.sent["User-Agent"])
-        assertTrue(connection.sent["User-Agent"]!!.contains("WakeNudge"))
+        assertTrue(connection.sent["User-Agent"]!!.contains("Auriora"))
         assertFalse("follows no redirect by itself", connection.instanceFollowRedirects)
         assertFalse(connection.useCaches)
         assertTrue(connection.connectTimeout in 1..8_000)

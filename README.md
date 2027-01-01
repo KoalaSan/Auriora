@@ -1,5 +1,7 @@
 # Auriora
 
+[![CI Android](https://github.com/KoalaSan/Auriora/actions/workflows/android.yml/badge.svg)](https://github.com/KoalaSan/Auriora/actions/workflows/android.yml) · [Apache-2.0](LICENSE)
+
 Reloj, alarmas con misiones, reloj mundial, temporizadores y cronómetro para Android. Auriora es independiente de Kalarm (`es.koalasan.auriora`), conserva su motor WakeNudge y adopta una identidad Material 3 verde y morada. No sustituye ni elimina la instalación o los datos de Kalarm. El diseño de Brutus sirvió como referencia funcional y visual; no se ha copiado su marca ni código.
 
 ## Estado inicial
@@ -11,7 +13,7 @@ Reloj, alarmas con misiones, reloj mundial, temporizadores y cronómetro para An
 - Primera localización española: navegación, pantallas principales, apariencia y actualización; las cadenas no traducidas usan inglés.
 - Importación explícita de archivos de copia de seguridad de Kalarm y WakeNudge, conservando el formato y sin borrar archivos de origen. Se recomienda probar una alarma antes de confiar en la instalación.
 
-La integración inicial es código de desarrollo, no un APK estable ya probado en un dispositivo. Consulta [releases](https://github.com/KoalaSan/Auriora/releases) para las versiones que existan.
+La integración inicial es código de desarrollo. Consulta las [ejecuciones de CI](https://github.com/KoalaSan/Auriora/actions/workflows/android.yml) para los artefactos debug verificados que estén disponibles. Actualmente no afirmamos que haya una APK estable firmada o una prueba física; las futuras versiones aprobadas estarán en [Releases](https://github.com/KoalaSan/Auriora/releases).
 
 ## Compilar
 
@@ -23,9 +25,17 @@ bash gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 
 JDK 17 o compatible, Gradle 9.8.2 (wrapper), Android SDK API 37. Las pruebas manuales y los permisos de alarma se comprueban en el teléfono del usuario; no se afirma validación en dispositivo físico. El debug tiene el sufijo `.debug`, distinto de la distribución firmada.
 
+## Documentación
+
+- [Desarrollo y estructura](docs/DEVELOPMENT.md)
+- [Diseño e identidad](docs/DESIGN_SYSTEM.md)
+- [Arquitectura de alarmas](docs/ARQUITECTURA.md)
+- [Pruebas y estado del proyecto](docs/TESTS.md) · [validación](PROGRESS.md)
+- [Firma, artefactos y publicación](docs/RELEASE.md)
+
 ## Publicación y actualización
 
-El repositorio de distribución es [KoalaSan/Auriora](https://github.com/KoalaSan/Auriora). Para distribuir una actualización se necesita una release estable `vMAJOR.MINOR.PATCH`, un APK con `applicationId es.koalasan.auriora` y `versionCode` mayor que el instalado, y `update.json` con `packageName`, `versionCode`, `versionName`, `apkName` y `sha256`. El APK se firma con una clave propia y **la misma firma** en todas las entregas. La utilidad `python3 tools/prepare_release.py --help` verifica la firma, el paquete, la versión y genera `update.json` sin subir nada. Nunca incorporar las claves privadas al repositorio. Antes de publicar verificar la firma y las propiedades del APK, emitir sus sumas y probar en Android. La red se reserva para consultar GitHub y descargar las actualizaciones elegidas por el usuario.
+El repositorio de distribución es [KoalaSan/Auriora](https://github.com/KoalaSan/Auriora). Para distribuir una actualización se necesita una release estable `vMAJOR.MINOR.PATCH`, un APK con `applicationId es.koalasan.auriora` y `versionCode` mayor que el instalado, y `update.json` con `packageName`, `versionCode`, `versionName`, `apkName` y `sha256`. El APK se firma con una clave propia y **la misma firma** en todas las entregas. La utilidad `python3 tools/prepare_release.py --help` verifica la firma, el paquete, la versión y genera `update.json` sin subir nada. Nunca incorporar las claves privadas al repositorio. El flujo manual **Preparar artefactos firmados de Auriora** ensambla y verifica los archivos con una clave persistente del entorno `auriora-signing`, sin publicarlos. Sus secretos deben configurarse por el propietario; si faltan, se detiene. Antes de publicar verificar la firma y las propiedades del APK, emitir sus sumas y probar en Android. La red se reserva para consultar GitHub y descargar las actualizaciones elegidas por el usuario.
 
 ## Atribuciones
 

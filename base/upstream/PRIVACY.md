@@ -1,4 +1,6 @@
-# Privacy Policy
+# Inherited WakeNudge privacy details
+
+> Historical engine reference only. The active application is Auriora. Its project identity, update workflow, contact and optional reports are described in [Auriora’s privacy policy](../../PRIVACY.md); old project links below apply to the original upstream only.
 
 _Last updated: 1 December 2026_
 
