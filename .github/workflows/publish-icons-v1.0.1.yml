@@ -1,0 +1,28 @@
+name: Publish verified Auriora v1.0.1
+on:
+  push:
+    branches: ['release/icons-v1.0.1']
+    paths: ['.github/workflows/publish-icons-v1.0.1.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch signed build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: KoalaSan/Auriora
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/KoalaSan/Auriora/commits/HEAD --jq .sha)" = "e2ba29dcd0fbc39fe67b4d9b8ffa43a1c202f68d"
+          test "$(gh release view --json tagName --jq .tagName)" = "v1.0.0"
+          gh run download 53147712511 --name "Auriora-signed-candidate-1.0.1" --dir candidate
+          cp "$(find candidate -name 'Auriora-1.0.1.apk')" .
+          cp "$(find candidate -name update.json)" .
+          echo '0e4776affd40a2bcd92b59791fe1fa69cf4fde81f3b0d51a01f72cd70e596d95  Auriora-1.0.1.apk' > SHA256SUMS.txt
+          echo '569b826ba5290e8e5445596325174e6d7ffcef305066153bc00f8ceb7f2074bc  update.json' >> SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          gh release create v1.0.1 Auriora-1.0.1.apk update.json SHA256SUMS.txt --target e2ba29dcd0fbc39fe67b4d9b8ffa43a1c202f68d --title 'Auriora 1.0.1' --notes 'Nuevo icono adaptativo de estilo gótico y variante monocromática para Android 13 y posteriores. Se conserva la firma anterior.'
+          gh release view v1.0.1 --json assets --jq '.assets[].digest' | grep -Fx 'sha256:0e4776affd40a2bcd92b59791fe1fa69cf4fde81f3b0d51a01f72cd70e596d95'
