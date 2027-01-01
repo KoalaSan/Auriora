@@ -443,7 +443,7 @@ class BackupManagerTest {
 
     @Test fun `the suggested file name carries the local date and time`() {
         val now = ZonedDateTime.of(2026, 10, 21, 7, 5, 59, 0, ZoneId.of("Asia/Dhaka"))
-        assertEquals("wakenudge-backup-20261021-0705.json", BackupRig().manager.suggestedFileName(now))
+        assertEquals("auriora-backup-20261021-0705.json", BackupRig().manager.suggestedFileName(now))
     }
 
     @Test fun `export stamps the build and the time`() = runTest {

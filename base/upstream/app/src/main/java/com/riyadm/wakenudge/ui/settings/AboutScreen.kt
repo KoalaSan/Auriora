@@ -1,5 +1,7 @@
 package com.riyadm.wakenudge.ui.settings
 
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +37,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.ViewModel
 import com.riyadm.wakenudge.BuildConfig
+import com.riyadm.wakenudge.engine.RingSessionStore
+import com.riyadm.wakenudge.missions.ui.findActivity
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.ui.components.SectionTitle
 import com.riyadm.wakenudge.ui.components.SettingRow
@@ -44,6 +50,9 @@ import com.riyadm.wakenudge.ui.theme.Blobs
 import com.riyadm.wakenudge.ui.theme.PolygonShape
 import com.riyadm.wakenudge.ui.update.updatesSection
 import com.riyadm.wakenudge.update.ProjectLinks
+import dagger.hilt.android.lifecycle.HiltViewModel
+import es.koalasan.suite.report.SuiteReports
+import javax.inject.Inject
 
 private val Libraries = listOf(
     "AndroidX Core, Activity, Lifecycle, Navigation, DataStore, Room" to "Apache-2.0",
@@ -56,9 +65,23 @@ private val Libraries = listOf(
     "ZXing core (barcode decoding)" to "Apache-2.0",
 )
 
+@HiltViewModel
+class ReportProblemViewModel @Inject constructor(private val ring: RingSessionStore) : ViewModel() {
+    fun show(context: Context) {
+        if (ring.session.value != null) {
+            Toast.makeText(context, R.string.report_alarm_active, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val activity = context.findActivity() ?: return
+        SuiteReports.show(activity, "KoalaSan/Auriora")
+    }
+}
+
 @Composable
 fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
-    AboutContent(onBack = onBack, modifier = modifier, updates = { updatesSection() })
+    val context = LocalContext.current
+    val viewModel: ReportProblemViewModel = hiltViewModel()
+    AboutContent(onBack = onBack, modifier = modifier, updates = { updatesSection() }, onReportProblem = { viewModel.show(context) })
 }
 
 /**
@@ -71,6 +94,7 @@ internal fun AboutContent(
     modifier: Modifier = Modifier,
     openLink: ((String) -> Unit)? = null,
     updates: LazyListScope.() -> Unit = {},
+    onReportProblem: () -> Unit = {},
 ) {
     val scheme = MaterialTheme.colorScheme
     val context = LocalContext.current
@@ -107,7 +131,15 @@ internal fun AboutContent(
                 SettingsGroup {
                     item { shape -> LinkRow(Icons.Outlined.Language, stringResource(R.string.about_website), ProjectLinks.SITE, shape, open) }
                     item { shape -> LinkRow(Icons.Outlined.Code, stringResource(R.string.about_source_code), ProjectLinks.REPO, shape, open) }
-                    item { shape -> LinkRow(Icons.Outlined.BugReport, stringResource(R.string.about_report_problem), ProjectLinks.ISSUES, shape, open) }
+                    item { shape ->
+                        SettingRow(
+                            title = stringResource(R.string.about_report_problem),
+                            subtitle = stringResource(R.string.about_report_problem_detail),
+                            icon = Icons.Outlined.BugReport,
+                            shape = shape,
+                            onClick = onReportProblem,
+                        )
+                    }
                     item { shape -> LinkRow(Icons.Outlined.PrivacyTip, stringResource(R.string.about_privacy_policy), ProjectLinks.PRIVACY_POLICY, shape, open) }
                 }
             }

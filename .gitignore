@@ -1,0 +1,12 @@
+# Local Android signing files, SDK settings, generated APKs and caches.
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+local.properties
+.gradle/
+**/build/
+.idea/

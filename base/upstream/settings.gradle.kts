@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Kalarm"
+rootProject.name = "Auriora"
 include(":app")

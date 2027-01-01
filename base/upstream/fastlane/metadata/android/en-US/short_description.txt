@@ -1,1 +1,1 @@
-Offline alarm clock with wake-up missions. No ads, accounts or tracking.
+Clock, alarms, wake-up missions, stopwatch and timer.

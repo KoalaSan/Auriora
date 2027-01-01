@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -85,7 +86,11 @@ private fun ClockContent(model: WidgetModel) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AndroidRemoteViews(
-                remoteViews = clockFace(context, model.settings.timeFormat, roomy),
+                remoteViews = clockFace(
+                    context, model.settings.timeFormat, roomy,
+                    GlanceTheme.colors.onSurface.getColor(context).toArgb(),
+                    GlanceTheme.colors.onSurfaceVariant.getColor(context).toArgb(),
+                ),
                 modifier = GlanceModifier.fillMaxWidth(),
             )
             Spacer(modifier = GlanceModifier.height(if (roomy) 12.dp else 6.dp))
@@ -126,7 +131,7 @@ private fun alarmLine(context: Context, texts: NextAlarmTexts): String {
     }
 }
 
-private fun clockFace(context: Context, preference: TimeFormat, roomy: Boolean): RemoteViews {
+private fun clockFace(context: Context, preference: TimeFormat, roomy: Boolean, textColor: Int, variantColor: Int): RemoteViews {
     val formats = ClockFormats.of(preference)
     val datePattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEMMMMd")
     return RemoteViews(context.packageName, R.layout.widget_clock).apply {
@@ -136,6 +141,9 @@ private fun clockFace(context: Context, preference: TimeFormat, roomy: Boolean):
         setCharSequence(R.id.widget_clock_marker, "setFormat24Hour", formats.marker24)
         setCharSequence(R.id.widget_clock_date, "setFormat12Hour", datePattern)
         setCharSequence(R.id.widget_clock_date, "setFormat24Hour", datePattern)
+        setTextColor(R.id.widget_clock_time, textColor)
+        setTextColor(R.id.widget_clock_marker, variantColor)
+        setTextColor(R.id.widget_clock_date, variantColor)
         setTextViewTextSize(R.id.widget_clock_time, TypedValue.COMPLEX_UNIT_SP, if (roomy) 64f else 48f)
         setTextViewTextSize(R.id.widget_clock_marker, TypedValue.COMPLEX_UNIT_SP, if (roomy) 20f else 16f)
         setTextViewTextSize(R.id.widget_clock_date, TypedValue.COMPLEX_UNIT_SP, if (roomy) 17f else 15f)

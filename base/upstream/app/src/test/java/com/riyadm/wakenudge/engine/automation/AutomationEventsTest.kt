@@ -49,12 +49,12 @@ class AutomationEventsTest {
     // ---- the contract --------------------------------------------------------------------------------------------
 
     @Test fun `the action and extra names are stable`() {
-        assertEquals("com.riyadm.wakenudge.action.ALARM_RINGING", ACTION_RINGING)
-        assertEquals("com.riyadm.wakenudge.action.ALARM_SNOOZED", ACTION_SNOOZED)
-        assertEquals("com.riyadm.wakenudge.action.ALARM_DISMISSED", ACTION_DISMISSED)
-        assertEquals("com.riyadm.wakenudge.action.ALARM_MISSED", ACTION_MISSED)
-        assertEquals("com.riyadm.wakenudge.action.WAKE_CHECK_PASSED", ACTION_WAKE_CHECK_PASSED)
-        assertEquals("com.riyadm.wakenudge.action.WAKE_CHECK_FAILED", ACTION_WAKE_CHECK_FAILED)
+        assertEquals("es.koalasan.auriora.action.ALARM_RINGING", ACTION_RINGING)
+        assertEquals("es.koalasan.auriora.action.ALARM_SNOOZED", ACTION_SNOOZED)
+        assertEquals("es.koalasan.auriora.action.ALARM_DISMISSED", ACTION_DISMISSED)
+        assertEquals("es.koalasan.auriora.action.ALARM_MISSED", ACTION_MISSED)
+        assertEquals("es.koalasan.auriora.action.WAKE_CHECK_PASSED", ACTION_WAKE_CHECK_PASSED)
+        assertEquals("es.koalasan.auriora.action.WAKE_CHECK_FAILED", ACTION_WAKE_CHECK_FAILED)
         assertEquals(
             listOf("alarm_id", "label", "scheduled_at", "test", "ring_kind", "snooze_until", "emergency_stop"),
             listOf(EXTRA_ALARM_ID, EXTRA_LABEL, EXTRA_SCHEDULED_AT, EXTRA_TEST, EXTRA_RING_KIND, EXTRA_SNOOZE_UNTIL, EXTRA_EMERGENCY_STOP),

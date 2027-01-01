@@ -42,9 +42,9 @@ class ProjectLinksUiTest {
     @Test fun theWelcomeScreenLinksToTheSourceCodeAndTheWebsite() {
         compose.setContent { WakeNudgeTheme { OnboardingScreen(onFinish = {}, openLink = { opened += it }) } }
         compose.onNodeWithText("Wake up on purpose").assertIsDisplayed()
-        compose.onNodeWithText("Open source · github.com/riyadmondol2006/WakeNudge").assertIsDisplayed().performClick()
-        compose.onNodeWithText("wakenudge.site").assertIsDisplayed().performClick()
-        assertEquals(listOf("https://github.com/riyadmondol2006/WakeNudge", "https://wakenudge.site"), opened.toList())
+        compose.onNodeWithText("Open source · github.com/KoalaSan/Auriora").assertIsDisplayed().performClick()
+        compose.onNodeWithText("github.com/KoalaSan/Auriora#readme").assertIsDisplayed().performClick()
+        assertEquals(listOf("https://github.com/KoalaSan/Auriora", "https://github.com/KoalaSan/Auriora#readme"), opened.toList())
     }
 
     @Test fun theWelcomeLinkStaysReachableOnASmallPhoneAtTheLargestFont() {
@@ -54,9 +54,9 @@ class ProjectLinksUiTest {
                 WakeNudgeTheme { Box(Modifier.size(320.dp, 480.dp)) { OnboardingScreen(onFinish = {}, openLink = { opened += it }) } }
             }
         }
-        compose.onNodeWithText("Open source · github.com/riyadmondol2006/WakeNudge").performScrollTo().assertIsDisplayed().performClick()
-        compose.onNodeWithText("wakenudge.site").performScrollTo().assertIsDisplayed().performClick()
-        assertEquals(listOf("https://github.com/riyadmondol2006/WakeNudge", "https://wakenudge.site"), opened.toList())
+        compose.onNodeWithText("Open source · github.com/KoalaSan/Auriora").performScrollTo().assertIsDisplayed().performClick()
+        compose.onNodeWithText("github.com/KoalaSan/Auriora#readme").performScrollTo().assertIsDisplayed().performClick()
+        assertEquals(listOf("https://github.com/KoalaSan/Auriora", "https://github.com/KoalaSan/Auriora#readme"), opened.toList())
     }
 
     @Test fun bothWelcomeLinksFitOnANarrowScreenWithoutClipping() {
@@ -64,16 +64,16 @@ class ProjectLinksUiTest {
         compose.setContent {
             WakeNudgeTheme { Box(Modifier.size(320.dp, 640.dp)) { OnboardingScreen(onFinish = {}, openLink = { opened += it }) } }
         }
-        compose.onNodeWithText("Open source · github.com/riyadmondol2006/WakeNudge").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("wakenudge.site").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Open source · github.com/KoalaSan/Auriora").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("github.com/KoalaSan/Auriora#readme").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun bothWelcomeLinksAreVisibleWithoutScrollingOnAnOrdinaryPhone() {
         compose.setContent {
             WakeNudgeTheme { Box(Modifier.size(393.dp, 851.dp)) { OnboardingScreen(onFinish = {}, openLink = { opened += it }) } }
         }
-        compose.onNodeWithText("Open source · github.com/riyadmondol2006/WakeNudge").assertIsDisplayed()
-        compose.onNodeWithText("wakenudge.site").assertIsDisplayed()
+        compose.onNodeWithText("Open source · github.com/KoalaSan/Auriora").assertIsDisplayed()
+        compose.onNodeWithText("github.com/KoalaSan/Auriora#readme").assertIsDisplayed()
     }
 
     @Test fun onlyTheWelcomePageCarriesTheLink() {
@@ -84,13 +84,12 @@ class ProjectLinksUiTest {
         compose.onNode(hasText("Open source", substring = true)).assertDoesNotExist()
     }
 
-    @Test fun theAboutScreenListsTheSourceIssuesAndPrivacyPolicyLinks() {
+    @Test fun theAboutScreenListsTheSourceAndPrivacyPolicyLinks() {
         compose.setContent { WakeNudgeTheme { AboutContent(onBack = {}, openLink = { opened += it }) } }
         val rows = listOf(
-            "Website" to "https://wakenudge.site",
-            "Source code on GitHub" to "https://github.com/riyadmondol2006/WakeNudge",
-            "Report a problem" to "https://github.com/riyadmondol2006/WakeNudge/issues",
-            "Privacy policy" to "https://github.com/riyadmondol2006/WakeNudge/blob/main/PRIVACY.md",
+            "Website" to "https://github.com/KoalaSan/Auriora#readme",
+            "Source code on GitHub" to "https://github.com/KoalaSan/Auriora",
+            "Privacy policy" to "https://github.com/KoalaSan/Auriora/blob/main/PRIVACY.md",
         )
         for ((title, url) in rows) {
             compose.onNode(hasScrollAction()).performScrollToNode(hasText(title))
@@ -101,10 +100,23 @@ class ProjectLinksUiTest {
         assertEquals(rows.map { it.second }, opened.toList())
     }
 
+    @Test fun theReportRowRequestsReviewInsteadOfOpeningAGitHubLink() {
+        val reports = CopyOnWriteArrayList<Unit>()
+        compose.setContent {
+            WakeNudgeTheme {
+                AboutContent(onBack = {}, openLink = { opened += it }, onReportProblem = { reports += Unit })
+            }
+        }
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Report a problem"))
+        compose.onNodeWithText("Report a problem").performClick()
+        assertEquals(1, reports.size)
+        assertTrue(opened.isEmpty())
+    }
+
     @Test fun theWebsiteRowSitsAboveTheSourceCodeRow() {
         compose.setContent { WakeNudgeTheme { AboutContent(onBack = {}, openLink = { opened += it }) } }
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Source code on GitHub"))
-        compose.onNodeWithText("wakenudge.site").assertIsDisplayed()
+        compose.onNodeWithText("github.com/KoalaSan/Auriora#readme").assertIsDisplayed()
         val website = compose.onNodeWithText("Website").fetchSemanticsNode().boundsInRoot.top
         val source = compose.onNodeWithText("Source code on GitHub").fetchSemanticsNode().boundsInRoot.top
         assertTrue("Website ($website) is above Source code ($source)", website < source)

@@ -16,6 +16,7 @@ import com.riyadm.wakenudge.missions.ui.MissionAccessibility
 import com.riyadm.wakenudge.engine.notify.Notifier
 import com.riyadm.wakenudge.health.ExitPostMortem
 import dagger.hilt.android.HiltAndroidApp
+import es.koalasan.suite.report.SuiteReports
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -38,6 +39,8 @@ class WakeNudgeApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Chain local-only crash reports before the alarm crash guard, so rescuing an active alarm always runs first.
+        runCatching { SuiteReports.install(applicationContext) }
         // The ring screen shares this process with the sound: if it crashes mid-ring, the alarm is re-armed first.
         crashGuard.install()
         // Channels must exist before any receiver posts a notification, including receivers that start the process.

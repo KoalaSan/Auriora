@@ -154,3 +154,8 @@ folder. The automation setting is not in the backup, so a restore cannot switch 
   cut short by a restart rings again when the phone starts, through `RECEIVE_BOOT_COMPLETED` and the alarm trigger.
 - Battery optimisation exemption is **not** requested automatically and `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` is not
   declared. A shortcut to the system battery settings page is offered on the Alarm health screen.
+
+
+## Auriora updater extension
+
+`REQUEST_INSTALL_PACKAGES` is used exclusively after the user chooses to download an Auriora APK from the owner’s GitHub Releases. The APK is checked against the installed package/signing certificates, version, SHA-256 and size; only the narrow non-exported `${applicationId}.suiteupdates` provider exposes the verified file to Android’s installer. The user must confirm installation. Updates are not initiated while an alarm rings. The existing permission bans on advertising, broad storage, contacts and location are unchanged. See [Auriora privacy policy](../../../PRIVACY.md).

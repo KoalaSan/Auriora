@@ -141,8 +141,8 @@ class GithubReleaseClient internal constructor(
 
     companion object {
         const val API_HOST = "api.github.com"
-        const val LATEST_RELEASE_URL = "https://$API_HOST/repos/riyadmondol2006/WakeNudge/releases/latest"
-        const val USER_AGENT = "WakeNudge-update-check (+https://github.com/riyadmondol2006/WakeNudge)"
+        const val LATEST_RELEASE_URL = "https://$API_HOST/repos/KoalaSan/Auriora/releases/latest"
+        const val USER_AGENT = "Auriora-update-check (+https://github.com/KoalaSan/Auriora)"
         const val TIMEOUT_MS = 8_000
         const val MAX_BODY_BYTES = 256 * 1024
         private const val API_VERSION = "2022-11-28"

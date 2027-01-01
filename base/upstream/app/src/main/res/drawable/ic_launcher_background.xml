@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Kalarm adaptive-icon background: the KUI brand green. The mark is in ic_launcher_foreground. -->
+<!-- Auriora's own green field. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="512"
-    android:viewportHeight="512">
-    <path
-        android:fillColor="#FF315C55"
-        android:pathData="M0,0h512v512h-512z" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="512" android:viewportHeight="512">
+    <path android:fillColor="#FF20573E" android:pathData="M0,0h512v512h-512z" />
 </vector>

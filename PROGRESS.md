@@ -27,3 +27,7 @@ Confirmar `applicationId` y repositorio GitHub Kalarm; completar migración de p
 
 - `:app:assembleDebug` correcto con KUI 0.2.0; 1.167 tests JVM y lint OK (previos). APK 32,731,435 B, SHA-256 `7db97b5598c9e3a213533d9999e47334fd2326bce3960417f8f70fa4cf17a512`.
 - Adjunto `kalarm-kui.apk` + `.sha256` en `v0.1.0-preview`. Paquete `com.kalarm.app.debug` (`-debug`), no actualiza la release previa; es para pruebas manuales.
+
+## Auriora (rama independiente, integración inicial)
+
+Baselines verificados: Kalarm `e6f419063d524650dbeef3bcc84535b639ad5f5e`, KUI fijado `d704ade50b32d560709ef09f2b1115e227b86217`, Brutus `3e50dd784be0d6b84b212cc5a52fa2ec55b84897` (MIT). Se conservaron los motores, modelos de datos y pruebas; cambios aislados en identidad, diseño, nombre de copia (se siguen aceptando formatos anteriores), recursos y actualización propia. No se ha realizado ninguna restauración ni prueba manual. El APK requiere build, firma y verificación antes de publicación.

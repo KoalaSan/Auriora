@@ -115,7 +115,7 @@ class ReleaseReadinessTest {
         val banned = setOf(
             "android.permission.ACCESS_NETWORK_STATE", "android.permission.ACCESS_WIFI_STATE",
             "com.google.android.gms.permission.AD_ID", "android.permission.QUERY_ALL_PACKAGES",
-            "android.permission.REQUEST_INSTALL_PACKAGES", "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.ACCESS_FINE_LOCATION",
             "android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_BACKGROUND_LOCATION",
             // RECORD_AUDIO is allowed for sleep tracking's opt-in "Record snoring" only; the next test pins where it may be used.
             "android.permission.READ_CONTACTS", "android.permission.READ_EXTERNAL_STORAGE",
@@ -125,8 +125,14 @@ class ReleaseReadinessTest {
             // over other apps, and the user grants it from Alarm health. See docs/PERMISSIONS.md.
         )
         assertEquals("unexpected permissions", emptySet<String>(), permissions.toSet().intersect(banned))
-        // INTERNET is for the optional update check alone.
+        // Network and package installation are solely for the user-approved update workflow.
         assertTrue(permissions.contains("android.permission.INTERNET"))
+        assertTrue(permissions.contains("android.permission.REQUEST_INSTALL_PACKAGES"))
+        val update = application.children("provider").single { it.getAttribute("android:authorities") == "\${applicationId}.suiteupdates" }
+        assertEquals("false", update.getAttribute("android:exported"))
+        assertEquals("true", update.getAttribute("android:grantUriPermissions"))
+        val paths = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File("src/main/res/xml/suite_update_paths.xml")).documentElement
+        assertEquals(listOf("suite-updates/"), paths.children("cache-path").map { it.getAttribute("path") })
     }
 
     @Test fun `exact alarm permissions follow the alarm clock pattern`() {

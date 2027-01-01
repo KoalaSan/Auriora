@@ -1,6 +1,8 @@
 package com.riyadm.wakenudge.ui.update
 
+import android.content.Context
 import android.text.format.DateUtils
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,7 +56,8 @@ import com.riyadm.wakenudge.ui.components.SettingsGroup
 import com.riyadm.wakenudge.ui.components.SwitchRow
 import com.riyadm.wakenudge.ui.theme.Blobs
 import com.riyadm.wakenudge.ui.theme.PolygonShape
-import com.riyadm.wakenudge.update.ProjectLinks
+import com.riyadm.wakenudge.missions.ui.findActivity
+import es.koalasan.suite.update.SuiteUpdates
 import com.riyadm.wakenudge.update.ReleaseInfo
 import com.riyadm.wakenudge.update.UpdateManager
 import com.riyadm.wakenudge.update.UpdateStatus
@@ -78,7 +81,7 @@ data class UpdatesUiState(
 class UpdateViewModel @Inject constructor(
     private val manager: UpdateManager,
     settings: SettingsRepository,
-    ring: RingSessionStore,
+    private val ring: RingSessionStore,
 ) : ViewModel() {
 
     /** The release to announce. Held back while an alarm rings, so the popup can never get in its way. */
@@ -97,6 +100,18 @@ class UpdateViewModel @Inject constructor(
 
     fun dismissPrompt() = manager.dismissPrompt()
 
+    /** Keep updates away from the ringing alarm screen, even for an explicit download tap. */
+    fun mayInstallUpdate(): Boolean = ring.session.value == null
+
+    fun downloadUpdate(context: Context) {
+        if (!mayInstallUpdate()) {
+            Toast.makeText(context, R.string.update_alarm_active, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val activity = context.findActivity() ?: return
+        SuiteUpdates.checkNow(activity, "KoalaSan/Auriora", canInstall = ::mayInstallUpdate)
+    }
+
     fun skip(release: ReleaseInfo) {
         viewModelScope.launch { manager.skip(release) }
     }
@@ -114,7 +129,7 @@ fun UpdatePromptHost() {
             installedVersion = BuildConfig.VERSION_NAME,
             onDownload = {
                 viewModel.dismissPrompt()
-                ProjectLinks.open(context, current.downloadUrl)
+                viewModel.downloadUpdate(context)
             },
             onLater = viewModel::dismissPrompt,
             onSkip = { viewModel.skip(current) },
@@ -195,7 +210,7 @@ fun LazyListScope.updatesSection() {
             state = state,
             onToggle = viewModel::setEnabled,
             onCheckNow = viewModel::checkNow,
-            onDownload = { ProjectLinks.open(context, it.downloadUrl) },
+            onDownload = { viewModel.downloadUpdate(context) },
         )
     }
 }

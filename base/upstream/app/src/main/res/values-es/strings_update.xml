@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_open_source">Código abierto · %1$s</string>
+    <string name="onboarding_open_source_cd">Código abierto. El código está en %1$s</string>
+    <string name="onboarding_website_cd">Sitio web. %1$s</string>
+    <string name="link_opens_browser">Se abre en el navegador</string>
+    <string name="link_no_browser">No hay ninguna aplicación para abrir este enlace.</string>
+    <string name="about_project">Código abierto</string>
+    <string name="about_website">Página del proyecto</string>
+    <string name="about_source_code">Código fuente en GitHub</string>
+    <string name="about_report_problem">Reportar un problema</string>
+    <string name="about_report_problem_detail">Previsualiza un informe opcional de GitHub. No se envía nada automáticamente.</string>
+    <string name="report_alarm_active">Espera a que termine tu alarma antes de abrir un informe.</string>
+    <string name="about_privacy_policy">Política de privacidad</string>
+    <string name="update_dialog_title">Actualización disponible</string>
+    <string name="update_dialog_body">Auriora %1$s está disponible. Tienes la versión %2$s.</string>
+    <string name="update_notes_title">Novedades</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_alarm_active">Espera a que termine tu alarma antes de descargar una actualización.</string>
+    <string name="update_skip">Omitir esta versión</string>
+    <string name="update_section">Actualizaciones</string>
+    <string name="update_switch">Buscar actualizaciones</string>
+    <string name="update_switch_body">Como máximo una vez por hora, cuando abras Auriora. Puedes desactivar esta comprobación.</string>
+    <string name="update_check_now">Buscar ahora</string>
+    <string name="update_idle">Comprueba si hay una nueva versión</string>
+    <string name="update_checking">Buscando…</string>
+    <string name="update_up_to_date">Tienes la versión más reciente</string>
+    <string name="update_available_row">La versión %1$s está disponible</string>
+    <string name="update_failed">No se ha podido comprobar ahora mismo</string>
+    <string name="update_last_checked">Última comprobación: %1$s</string>
+    <string name="update_never_checked">Todavía no se ha comprobado</string>
+    <string name="update_disclosure_title">Conexión de las actualizaciones</string>
+    <string name="update_disclosure">Auriora consulta su repositorio de GitHub al abrir la app, como máximo una vez por hora, o cuando pulses Buscar ahora. Descargar requiere otra confirmación. No se envían datos de tus alarmas; GitHub puede ver tu dirección IP.</string>
+</resources>

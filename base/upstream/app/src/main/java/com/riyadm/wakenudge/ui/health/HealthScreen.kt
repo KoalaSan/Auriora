@@ -125,7 +125,7 @@ fun HealthScreen(onBack: () -> Unit, modifier: Modifier = Modifier, viewModel: H
                             OutlinedButton(onClick = {
                                 scope.launch {
                                     val text = viewModel.buildReport()
-                                    clipboard.setClipEntry(ClipData.newPlainText("WakeNudge diagnostics", text).toClipEntry())
+                                    clipboard.setClipEntry(ClipData.newPlainText("Auriora diagnostics", text).toClipEntry())
                                     Toast.makeText(context, R.string.health_copied, Toast.LENGTH_SHORT).show()
                                 }
                             }) { Text(stringResource(R.string.health_copy)) }

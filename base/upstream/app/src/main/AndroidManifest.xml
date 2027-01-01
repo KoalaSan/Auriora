@@ -3,11 +3,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        WakeNudge works offline. INTERNET is used for one thing only: asking api.github.com whether a newer release
-        exists (the optional update check, which the user can switch off). No other network permission is allowed; the
-        build verifies that (verifyOfflineManifest* tasks, run by CI).
+        Auriora works offline. The optional update check uses only GitHub; downloaded updates require an explicit
+        user action and Android installer confirmation. No other network permission is allowed; CI verifies that.
     -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- Alarms: exact scheduling. USE_EXACT_ALARM is granted automatically to alarm-clock apps on Android 13+. -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
@@ -303,6 +303,16 @@
             android:directBootAware="false"
             android:exported="false"
             android:grantUriPermissions="true" />
+
+        <!-- Only verified update APK files from the app's dedicated cache are exposed to the installer. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.suiteupdates"
+            android:directBootAware="false"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/suite_update_paths" />
+        </provider>
 
         <!-- Quick Settings tile: vacation-mode switch showing the next alarm. Only reads device-protected storage. -->
         <service

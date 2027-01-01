@@ -10,19 +10,22 @@
     <string name="about_website">Website</string>
     <string name="about_source_code">Source code on GitHub</string>
     <string name="about_report_problem">Report a problem</string>
+    <string name="about_report_problem_detail">Preview an optional GitHub issue; nothing is sent automatically.</string>
+    <string name="report_alarm_active">Wait until your alarm ends before opening a report.</string>
     <string name="about_privacy_policy">Privacy policy</string>
 
     <!-- The update popup and the About screen's "Updates" section. -->
     <string name="update_dialog_title">Update available</string>
-    <string name="update_dialog_body">Kalarm %1$s is available. You have %2$s.</string>
+    <string name="update_dialog_body">Auriora %1$s is available. You have %2$s.</string>
     <string name="update_notes_title">What\'s new</string>
     <string name="update_download">Download</string>
     <string name="update_later">Later</string>
+    <string name="update_alarm_active">Wait until your alarm ends before downloading an update.</string>
     <string name="update_skip">Skip this version</string>
 
     <string name="update_section">Updates</string>
     <string name="update_switch">Check for updates</string>
-    <string name="update_switch_body">At most once an hour, when you open Kalarm. Turn this off and Kalarm never goes online by itself.</string>
+    <string name="update_switch_body">At most once an hour, when you open Auriora. Turn this off and Auriora never goes online by itself.</string>
     <string name="update_check_now">Check now</string>
     <string name="update_idle">See if a newer version is out</string>
     <string name="update_checking">Checking…</string>
@@ -32,5 +35,5 @@
     <string name="update_last_checked">Last checked %1$s</string>
     <string name="update_never_checked">Not checked yet</string>
     <string name="update_disclosure_title">What this contacts</string>
-    <string name="update_disclosure">Kalarm asks GitHub (api.github.com) for the latest release when you open the app, at most once an hour, and when you tap Check now. Nothing about you or your alarms is sent, though GitHub sees your IP address like any website.</string>
+    <string name="update_disclosure">Auriora asks its GitHub repository for the latest release when you open the app, at most once an hour, and when you tap Check now. Downloading an update is a separate choice. No alarm data is sent; GitHub sees your IP address like any website.</string>
 </resources>

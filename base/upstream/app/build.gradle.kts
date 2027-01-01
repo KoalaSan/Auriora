@@ -130,22 +130,22 @@ abstract class VerifyReflectiveConstructorsTask : DefaultTask() {
 }
 
 android {
-    // Keep the upstream namespace while the package migration is staged; the install identity is Kalarm below.
+    // Keep the upstream namespace while the package migration is staged; the install identity is Auriora below.
     namespace = "com.riyadm.wakenudge"
     compileSdk = 37
 
     defaultConfig {
-        // Provisional Kalarm ID; confirm with the owner before the first public release.
-        applicationId = "com.kalarm.app"
+        // Independent Auriora package; Kalarm remains a separate installation.
+        applicationId = "es.koalasan.auriora"
         minSdk = 26
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersionName
         testInstrumentationRunner = "com.riyadm.wakenudge.HiltTestRunner"
         vectorDrawables.useSupportLibrary = true
-        // Keep upstream project links until the authorized Kalarm repository exists; do not ship dead links.
-        buildConfigField("String", "REPO_URL", "\"https://github.com/riyadmondol2006/WakeNudge\"")
-        buildConfigField("String", "SITE_URL", "\"https://wakenudge.site\"")
+        // Auriora’s distribution and updates stay in the owner’s repository.
+        buildConfigField("String", "REPO_URL", "\"https://github.com/KoalaSan/Auriora\"")
+        buildConfigField("String", "SITE_URL", "\"https://github.com/KoalaSan/Auriora#readme\"")
     }
 
     signingConfigs {
@@ -171,13 +171,13 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Kalarm Debug")
+            resValue("string", "app_name", "Auriora Debug")
         }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            resValue("string", "app_name", "Kalarm")
+            resValue("string", "app_name", "Auriora")
             signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }

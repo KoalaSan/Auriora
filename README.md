@@ -1,44 +1,38 @@
-# Kalarm
+# Auriora
 
-Alarma Android con misiones para empezar el día de verdad.
+Reloj, alarmas con misiones, reloj mundial, temporizadores y cronómetro para Android. Auriora es independiente de Kalarm (`es.koalasan.auriora`), conserva su motor WakeNudge y adopta una identidad Material 3 verde y morada. No sustituye ni elimina la instalación o los datos de Kalarm. El diseño de Brutus sirvió como referencia funcional y visual; no se ha copiado su marca ni código.
 
-Kalarm conserva un motor de alarmas probado y lo está convirtiendo en una experiencia propia: navegación clara, alarmas exigentes pero accesibles, reloj mundial, temporizadores, cronómetro, widgets y tres identidades visuales completas.
+## Estado inicial
 
-> **Estado:** preview pública. La APK todavía no es una release estable firmada.
+- Alarmas repetibles, sonido y vibración, repetición, misiones (matemáticas, QR, movimiento y otras), diagnósticos y widgets ya implementados en el motor heredado.
+- Paletas fijas de la suite, temas claro, oscuro y AMOLED, Material You opcional, formas expresivas y un icono adaptativo propio.
+- Menú de actualizaciones de GitHub, comprobación automática opcional durante el uso normal, descarga y verificación del APK por tamaño, SHA-256, paquete, versión y firma; Android solicita confirmación para instalar. No se inicia una actualización durante una alarma activa.
+- Informes opcionales desde Acerca de, con vista previa y borrador de incidencia del repositorio GitHub. No se publican automáticamente ni se abre el formulario mientras hay una alarma activa.
+- Primera localización española: navegación, pantallas principales, apariencia y actualización; las cadenas no traducidas usan inglés.
+- Importación explícita de archivos de copia de seguridad de Kalarm y WakeNudge, conservando el formato y sin borrar archivos de origen. Se recomienda probar una alarma antes de confiar en la instalación.
 
-## Descargar
-
-- [Kalarm 0.1.0 Preview — APK](https://github.com/KoalaSan/Kalarm/releases/download/v0.1.0-preview/app-debug.apk)
-- [Notas de la release](https://github.com/KoalaSan/Kalarm/releases/tag/v0.1.0-preview)
-- SHA-256: `7c791602d738090cb02c7751f5e5f9f8460ab17bc2fba15988bc35e2e75dcb99`
-
-## Qué incluye esta preview
-
-- Alarmas repetibles con sonido, vibración, posponer y misiones de despertar.
-- Reloj mundial, temporizadores, cronómetro y panel de mañana.
-- Widgets de próxima alarma, reloj y lista de alarmas.
-- Temas **Minimalista**, **E-girl** y **Kawaii**, además de claro/oscuro/AMOLED.
-- Acento independiente por color HEX.
-- Diagnóstico de permisos, backup y recuperación de alarmas.
-- Sin cuentas ni telemetría; la red se reserva para la comprobación opcional de actualizaciones.
+La integración inicial es código de desarrollo, no un APK estable ya probado en un dispositivo. Consulta [releases](https://github.com/KoalaSan/Auriora/releases) para las versiones que existan.
 
 ## Compilar
 
-```bash
+```sh
+git submodule update --init --recursive
 cd base/upstream
-./gradlew testDebugUnitTest lintDebug assembleDebug
+bash gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 
-Requisitos: JDK 17 y Android SDK con API 37. Las pruebas manuales de la APK corresponden al usuario; este proyecto no usa emulador ni ADB para validación manual.
+JDK 17 o compatible, Gradle 9.8.2 (wrapper), Android SDK API 37. Las pruebas manuales y los permisos de alarma se comprueban en el teléfono del usuario; no se afirma validación en dispositivo físico. El debug tiene el sufijo `.debug`, distinto de la distribución firmada.
 
-## Licencias y atribuciones
+## Publicación y actualización
 
-Kalarm parte de [WakeNudge](https://github.com/riyadmondol2006/WakeNudge), fijado en el commit `9205902de2c28d948995ec753a99eff08b02ef99`. Se conservan Apache-2.0, `NOTICE` y las atribuciones de AndroidX, Compose, Hilt, Kotlin, ZXing y demás dependencias. Consulta [LICENSE](base/upstream/LICENSE), [NOTICE](base/upstream/NOTICE) y [BASE](docs/BASE.md).
+El repositorio de distribución es [KoalaSan/Auriora](https://github.com/KoalaSan/Auriora). Para distribuir una actualización se necesita una release estable `vMAJOR.MINOR.PATCH`, un APK con `applicationId es.koalasan.auriora` y `versionCode` mayor que el instalado, y `update.json` con `packageName`, `versionCode`, `versionName`, `apkName` y `sha256`. El APK se firma con una clave propia y **la misma firma** en todas las entregas. La utilidad `python3 tools/prepare_release.py --help` verifica la firma, el paquete, la versión y genera `update.json` sin subir nada. Nunca incorporar las claves privadas al repositorio. Antes de publicar verificar la firma y las propiedades del APK, emitir sus sumas y probar en Android. La red se reserva para consultar GitHub y descargar las actualizaciones elegidas por el usuario.
 
-Kalarm no reclama autoría del código upstream. Las partes nuevas de identidad y UI están documentadas en [IDENTIDAD](docs/IDENTIDAD.md) y [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md).
+## Atribuciones
 
-## Próximos pasos
+- Basado en [KoalaSan/Kalarm](https://github.com/KoalaSan/Kalarm) commit `e6f419063d524650dbeef3bcc84535b639ad5f5e`, que deriva de [riyadmondol2006/WakeNudge](https://github.com/riyadmondol2006/WakeNudge), Apache-2.0. Se conservan [LICENSE](base/upstream/LICENSE), [NOTICE](base/upstream/NOTICE), copyrights e historial upstream. Los nombres internos de paquetes se conservan para no modificar arbitrariamente la arquitectura.
+- [Brutus](https://github.com/pepperonas/brutus) commit `3e50dd784be0d6b84b212cc5a52fa2ec55b84897`, MIT, referencia visual/funcional. No se incluyeron sus recursos ni código.
+- Sistema común Material 3 de [KoalaSan/KUI](https://github.com/KoalaSan/KUI). El adaptador original está fijado al submódulo; la paleta semántica y el actualizador común se incorporan al código de Auriora.
 
-Migración completa de paquetes, icono adaptativo e ilustraciones originales, ampliación de widgets y pantalla de alarma por tema, tests específicos de accesibilidad y una release firmada con una clave autorizada.
+Política de privacidad: [PRIVACY.md](PRIVACY.md). No se distribuye en ninguna tienda externa sin autorización.
 
-No se publica en Google Play sin autorización expresa.
+El historial público atribuido de Kalarm se conserva como ascendencia. La carpeta de artefactos antiguos ya no forma parte del árbol de desarrollo de Auriora; nunca se redistribuye una APK anterior como si fuera Auriora. Los informes de la app abren borradores de incidencias solo en este repositorio.

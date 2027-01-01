@@ -57,7 +57,7 @@ object BackupCodec {
         if (root !is JsonObject) return ParseOutcome.Rejected(ImportFailure.WrongApp(found = null))
 
         val app = (root["app"] as? JsonPrimitive)?.takeIf { it.isString }?.content
-        if (app != BackupFormat.APP_ID && app != BackupFormat.LEGACY_APP_ID) {
+        if (app !in setOf(BackupFormat.APP_ID, BackupFormat.KALARM_APP_ID, BackupFormat.LEGACY_APP_ID)) {
             return ParseOutcome.Rejected(ImportFailure.WrongApp(app))
         }
 

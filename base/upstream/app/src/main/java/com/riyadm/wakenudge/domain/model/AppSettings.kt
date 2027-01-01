@@ -89,8 +89,8 @@ data class StopwatchState(
 data class AppSettings(
     val onboardingDone: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val dynamicColor: Boolean = true,
-    /** Independent accent override. Empty keeps the selected Kalarm theme palette. */
+    val dynamicColor: Boolean = false,
+    /** Independent accent override. Empty keeps the selected Auriora theme palette. */
     val accentHex: String = "",
     val haptics: Boolean = true,
     val timeFormat: TimeFormat = TimeFormat.SYSTEM,

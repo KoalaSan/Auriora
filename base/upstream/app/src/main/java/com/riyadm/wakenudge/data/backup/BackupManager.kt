@@ -126,9 +126,9 @@ class BackupManager @Inject constructor(
         return ImportResult.Success(counts, warnings)
     }
 
-    /** "wakenudge-backup-20261021-0730.json" */
+    /** "auriora-backup-20261021-0730.json" */
     fun suggestedFileName(now: ZonedDateTime): String =
-        "wakenudge-backup-${now.format(FILE_STAMP)}.json"
+        "auriora-backup-${now.format(FILE_STAMP)}.json"
 
     /** Writes [json] (from [export]) to a document the user picked; throws [IOException] if it cannot be written. */
     suspend fun writeTo(uri: Uri, json: String) = withContext(Dispatchers.IO) {

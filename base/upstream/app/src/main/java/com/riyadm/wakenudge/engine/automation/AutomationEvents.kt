@@ -13,7 +13,7 @@ import com.riyadm.wakenudge.engine.RingSession
  * name does not leak into them). docs/ARCHITECTURE.md lists them for users.
  */
 object AutomationContract {
-    private const val ACTION = "com.riyadm.wakenudge.action."
+    private const val ACTION = "es.koalasan.auriora.action."
 
     /** An alarm (or a test alarm) started to sound. Not the silent sunrise glow before it. */
     const val ACTION_RINGING = ACTION + "ALARM_RINGING"

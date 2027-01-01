@@ -51,7 +51,7 @@ private class FakeConnection(
 }
 
 class GithubReleaseClientTest {
-    private val repo = "https://github.com/riyadmondol2006/WakeNudge"
+    private val repo = "https://github.com/KoalaSan/Auriora"
     private val env = UpdateEnvironment(currentVersion = "1.0.1", autoCheck = true, repoUrl = repo)
     private val goodBody = """{"tag_name":"v1.0.42","html_url":"$repo/releases/tag/v1.0.42","body":"Notes"}"""
 
@@ -86,7 +86,7 @@ class GithubReleaseClientTest {
         assertEquals(AppVersion(1, 0, 42), release.version)
         assertEquals("Notes", release.notes)
 
-        assertEquals(listOf(URL("https://api.github.com/repos/riyadmondol2006/WakeNudge/releases/latest")), requested)
+        assertEquals(listOf(URL("https://api.github.com/repos/KoalaSan/Auriora/releases/latest")), requested)
         val connection = opened.single()
         assertEquals("GET", connection.requestMethod)
         assertEquals("application/vnd.github+json", connection.sent["Accept"])
@@ -218,13 +218,13 @@ class GithubReleaseClientTest {
 
     @Test fun `redirects to other hosts or schemes are refused without a second request`() {
         listOf(
-            "https://evil.example/repos/riyadmondol2006/WakeNudge/releases/latest",
-            "https://github.com/riyadmondol2006/WakeNudge/releases/latest",
+            "https://evil.example/repos/KoalaSan/Auriora/releases/latest",
+            "https://github.com/KoalaSan/Auriora/releases/latest",
             "https://api.github.com.evil.example/x",
             "https://api.github.com@evil.example/x",
             "https://user:pw@api.github.com/x",
             "https://api.github.com:8443/x",
-            "http://api.github.com/repos/riyadmondol2006/WakeNudge/releases/latest",
+            "http://api.github.com/repos/KoalaSan/Auriora/releases/latest",
             "ftp://api.github.com/x",
             "file:///etc/passwd",
             "javascript:alert(1)",
@@ -273,7 +273,7 @@ class GithubReleaseClientTest {
     }
 
     @Test fun `the endpoint is the fixed https address of this project`() {
-        assertEquals("https://api.github.com/repos/riyadmondol2006/WakeNudge/releases/latest", GithubReleaseClient.LATEST_RELEASE_URL)
+        assertEquals("https://api.github.com/repos/KoalaSan/Auriora/releases/latest", GithubReleaseClient.LATEST_RELEASE_URL)
         assertEquals("https", URL(GithubReleaseClient.LATEST_RELEASE_URL).protocol)
         assertTrue(GithubReleaseClient.MAX_BODY_BYTES <= 256 * 1024)
         assertTrue(GithubReleaseClient.TIMEOUT_MS <= 8_000)

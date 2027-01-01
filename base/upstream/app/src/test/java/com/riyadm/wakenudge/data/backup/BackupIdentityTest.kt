@@ -9,17 +9,18 @@ import org.junit.Test
 class BackupIdentityTest {
 
     @Test
-    fun `new backups are Kalarm and old WakeNudge backups still restore`() {
-        val old = BackupFile(app = BackupFormat.LEGACY_APP_ID, alarms = listOf(Alarm(id = 1)))
-        val parsed = BackupCodec.parse(BackupCodec.encode(old))
-        assertTrue(parsed is ParseOutcome.Parsed)
-        val file = (parsed as ParseOutcome.Parsed).file
-        assertEquals(BackupFormat.APP_ID, file.app)
-        assertEquals(1, file.alarms.size)
-
-        val rewritten = BackupCodec.encode(file)
-        assertTrue(rewritten.contains("\"app\": \"Kalarm\""))
-        assertFalse(rewritten.contains(BackupFormat.LEGACY_APP_ID))
+    fun `new backups are Auriora and old Kalarm and WakeNudge backups still restore`() {
+        for (oldId in listOf(BackupFormat.KALARM_APP_ID, BackupFormat.LEGACY_APP_ID)) {
+            val old = BackupFile(app = oldId, alarms = listOf(Alarm(id = 1)))
+            val parsed = BackupCodec.parse(BackupCodec.encode(old))
+            assertTrue(parsed is ParseOutcome.Parsed)
+            val file = (parsed as ParseOutcome.Parsed).file
+            assertEquals(BackupFormat.APP_ID, file.app)
+            assertEquals(old.alarms, file.alarms)
+            val rewritten = BackupCodec.encode(file)
+            assertTrue(rewritten.contains("\"app\": \"Auriora\""))
+            assertFalse(rewritten.contains(oldId))
+        }
     }
 
     @Test
