@@ -27,14 +27,17 @@ jobs:
         run: |
           python3 tools/validate_auriora.py
           python3 tools/test_prepare_release.py
-      - name: Unit tests, lint, debug APK
+      - name: Unit tests and debug APK
         working-directory: base/upstream
-        run: bash gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+        run: bash gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Auriora-debug-verification
           path: base/upstream/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - name: Lint (technical errors remain fatal)
+        working-directory: base/upstream
+        run: bash gradlew --no-daemon :app:lintDebug
       - uses: actions/upload-artifact@v4
         if: always()
         with:

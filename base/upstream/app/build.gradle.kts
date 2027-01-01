@@ -197,6 +197,9 @@ android {
         abortOnError = true
         checkReleaseBuilds = true
         warningsAsErrors = false
+        // Spanish is a partial localization; untranslated strings fall back to English.
+        // Keep missing translations visible without treating them as technical build errors.
+        warning += setOf("MissingTranslation")
         // Dependencies are pinned in the version catalog and bumped deliberately.
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
     }
