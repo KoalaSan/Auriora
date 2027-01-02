@@ -80,7 +80,7 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: cd base/upstream && bash gradlew --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.riyadm.wakenudge.ui.AurioraUpdatePanelUiTest
+          script: bash tools/run_update_panel_ui.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,5 +88,6 @@ jobs:
           path: |
             base/upstream/app/build/reports/androidTests/
             base/upstream/app/build/outputs/androidTest-results/
+            update-panel-ui-evidence/
           if-no-files-found: warn
           retention-days: 7
