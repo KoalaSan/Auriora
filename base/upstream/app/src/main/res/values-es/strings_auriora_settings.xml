@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_system">Aplicación y actualizaciones</string>
+    <string name="settings_updates_hint">GitHub, novedades, descarga e instalación</string>
+    <string name="about_maintainer">Adaptado y mantenido por Nicolás Rivas (@KoalaSan)</string>
+    <string name="about_maintainer_detail">Adaptación y mantenimiento independientes de Auriora</string>
+    <string name="about_credits">Créditos y origen</string>
+    <string name="about_upstream_kalarm">Basado en KoalaSan/Kalarm</string>
+    <string name="about_upstream_wakenudge">Proyecto original WakeNudge</string>
+    <string name="about_upstream_copyright">Copyright original © 2026 riyadm y colaboradores</string>
+    <string name="about_upstream_license">Apache-2.0; se conservan atribuciones y licencia originales</string>
+    <string name="update_installed_version">Versión %1$s (compilación %2$d)</string>
+    <string name="update_transfer_resolving">Comprobando los datos de la versión…</string>
+    <string name="update_transfer_downloading">Descargando %1$s</string>
+    <string name="update_transfer_bytes">%1$s de %2$s · %3$d%%</string>
+    <string name="update_transfer_verifying">Verificando el APK, paquete y firma…</string>
+    <string name="update_transfer_ready">La versión %1$s está lista para instalar</string>
+    <string name="update_transfer_ready_detail">Descarga verificada. Android te pedirá confirmar la instalación; se conservan tus alarmas y datos en la instalación existente.</string>
+    <string name="update_transfer_connection">No se pudo completar la descarga desde GitHub. Comprueba tu conexión y reintenta.</string>
+    <string name="update_transfer_integrity">La actualización no ha superado la verificación. No se ha instalado nada.</string>
+    <string name="update_transfer_space">No hay suficiente espacio interno. Libéralo y reintenta la descarga.</string>
+    <string name="update_transfer_changed">La versión ha cambiado o ya no está disponible. Busca ahora la más reciente.</string>
+    <string name="update_transfer_installer">No se pudo abrir el instalador de Android. Reintenta cuando estés listo.</string>
+    <string name="update_transfer_cancelled">Descarga cancelada. No se ha instalado nada.</string>
+    <string name="update_retry">Reintentar descarga</string>
+    <string name="update_install">Instalar</string>
+    <string name="update_close_panel">Cerrar panel</string>
+    <string name="update_allow_install_title">Permitir instalación</string>
+    <string name="update_allow_install_body">Autoriza a Auriora a instalar actualizaciones en los ajustes de Android. Vuelve aquí y pulsa Instalar; nada se instala sin confirmación.</string>
+    <string name="update_open_settings">Abrir ajustes</string>
+</resources>

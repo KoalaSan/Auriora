@@ -71,7 +71,7 @@ class UpdateDialogUiTest {
     @Test fun showsTheTitleTheVersionsTheNotesAndThreeButtons() {
         show()
         compose.onNodeWithText("Update available").assertIsDisplayed()
-        compose.onNodeWithText("WakeNudge 1.0.43 is available. You have 1.0.42.").assertIsDisplayed()
+        compose.onNodeWithText("Auriora 1.0.43 is available. You have 1.0.42.").assertIsDisplayed()
         compose.onNodeWithText("What's new").assertIsDisplayed()
         compose.onNodeWithText("Fixes the snooze button.\n• Faster alarms").assertIsDisplayed()
         compose.onNodeWithText("Download").assertIsDisplayed()

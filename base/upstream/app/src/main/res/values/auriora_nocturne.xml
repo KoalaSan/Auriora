@@ -1,1 +1,4 @@
-<resources><color name="auriora_nocturne_base">#0C0910</color></resources>
+<resources>
+    <color name="auriora_nocturne_base">#0C0910</color>
+    <item type="mipmap" name="auriora_nocturne_round">@mipmap/auriora_nocturne</item>
+</resources>

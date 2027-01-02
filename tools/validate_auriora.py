@@ -13,12 +13,27 @@ assert 'https://github.com/KoalaSan/Auriora' in gradle
 assert 'com.kalarm.app' not in gradle
 assert 'KoalaSan/Auriora/releases/latest' in (k/'update/GithubReleaseClient.kt').read_text()
 ui=(k/'ui/update/UpdateUi.kt').read_text()
-assert 'SuiteUpdates.checkNow(activity, "KoalaSan/Auriora", canInstall = ::mayInstallUpdate)' in ui
+assert 'SuiteUpdates.startDownload(context.applicationContext, "KoalaSan/Auriora", release.version.toString(), canInstall = ::mayInstallUpdate)' in ui
+assert 'SuiteUpdates.installVerified(activity, canInstall = ::mayInstallUpdate)' in ui
+assert 'SuiteUpdates.Transfer.Downloading' in ui
+assert 'update_transfer_bytes' in ui
+assert 'release.notes' in ui
+assert 'fun UpdatesScreen(' in ui
+assert 'nav.updates' in (k/'ui/settings/SettingsScreen.kt').read_text()
 assert 'SuiteUpdates.attach' not in ui
 assert 'ring.session.value == null' in ui
 m=ET.parse(b/'AndroidManifest.xml').getroot()
 perms={i.attrib[a+'name'] for i in m.findall('uses-permission')}
 assert {'android.permission.INTERNET','android.permission.REQUEST_INSTALL_PACKAGES'} <= perms
+app=m.find('application')
+assert app.attrib[a+'icon']=='@mipmap/auriora_nocturne'
+assert app.attrib[a+'roundIcon']=='@mipmap/auriora_nocturne_round'
+for name in ('auriora_nocturne','auriora_nocturne_round'):
+    for qualifier in ('mipmap-anydpi-v26','mipmap-anydpi-v33'):
+        icon=ET.parse(b/'res'/qualifier/(name+'.xml')).getroot()
+        assert icon.tag=='adaptive-icon' and icon.find('foreground') is not None
+        if qualifier.endswith('v33'):
+            assert icon.find('monochrome').attrib[a+'drawable']=='@drawable/auriora_nocturne_mono'
 providers=[i for i in m.findall('./application/provider') if i.attrib.get(a+'authorities')=='${applicationId}.suiteupdates']
 assert len(providers)==1 and providers[0].attrib[a+'exported']=='false'
 path=ET.parse(b/'res/xml/suite_update_paths.xml').getroot()
@@ -34,6 +49,7 @@ about=(k/'ui/settings/AboutScreen.kt').read_text()
 assert 'SuiteReports.show(activity, "KoalaSan/Auriora")' in about
 assert about.index('ring.session.value != null') < about.index('SuiteReports.show(')
 assert 'onClick = onReportProblem' in about
+assert 'about_maintainer' in about and 'about_upstream_copyright' in about
 reports=(b/'java/es/koalasan/suite/report/SuiteReports.kt').read_text()
 assert 'isChecked = false' in reports and 'issues' in reports and 'HTTPURLConnection' not in reports
 for f in (b/'res').rglob('*.xml'): ET.parse(f)

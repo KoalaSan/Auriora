@@ -2,6 +2,7 @@ package com.riyadm.wakenudge.ui.settings
 
 import android.content.Context
 import android.widget.Toast
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,6 +36,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -116,10 +118,12 @@ internal fun AboutContent(
             item {
                 Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(128.dp).clip(PolygonShape(Blobs.Sunny)).background(scheme.primaryContainer), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.AlarmOn, null, Modifier.size(56.dp), tint = scheme.onPrimaryContainer)
+                        Image(painterResource(R.drawable.auriora_nocturne_art), contentDescription = null, modifier = Modifier.size(112.dp))
                     }
                     Text(stringResource(R.string.about_name), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 16.dp))
-                    Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                    Text(stringResource(R.string.update_installed_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                    Text(stringResource(R.string.about_maintainer), style = MaterialTheme.typography.titleSmall, color = scheme.primary, textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(top = 8.dp))
                     Text(
                         stringResource(R.string.about_tagline), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 12.dp, start = 24.dp, end = 24.dp),
@@ -150,6 +154,15 @@ internal fun AboutContent(
                     item { shape -> SettingRow(title = stringResource(R.string.about_offline), subtitle = stringResource(R.string.about_offline_body), shape = shape) }
                     item { shape -> SettingRow(title = stringResource(R.string.about_no_tracking), subtitle = stringResource(R.string.about_no_tracking_body), shape = shape) }
                     item { shape -> SettingRow(title = stringResource(R.string.about_permissions), subtitle = stringResource(R.string.about_permissions_body), shape = shape) }
+                }
+            }
+            item {
+                SectionTitle(stringResource(R.string.about_credits))
+                SettingsGroup {
+                    item { shape -> SettingRow(title = stringResource(R.string.about_maintainer), subtitle = stringResource(R.string.about_maintainer_detail), shape = shape) }
+                    item { shape -> LinkRow(Icons.Outlined.Code, stringResource(R.string.about_upstream_kalarm), "https://github.com/KoalaSan/Kalarm", shape, open) }
+                    item { shape -> LinkRow(Icons.Outlined.Code, stringResource(R.string.about_upstream_wakenudge), "https://github.com/riyadmondol2006/WakeNudge", shape, open) }
+                    item { shape -> SettingRow(title = stringResource(R.string.about_upstream_copyright), subtitle = stringResource(R.string.about_upstream_license), shape = shape) }
                 }
             }
             item {

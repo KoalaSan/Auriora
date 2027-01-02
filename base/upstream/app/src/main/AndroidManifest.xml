@@ -90,7 +90,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/auriora_nocturne"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/auriora_nocturne"
+        android:roundIcon="@mipmap/auriora_nocturne_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.WakeNudge.Splash"
         android:usesCleartextTraffic="false"
