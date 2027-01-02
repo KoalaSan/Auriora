@@ -36,6 +36,7 @@ data class AlarmEditRoute(
 @Serializable data object ExceptionsRoute
 @Serializable data object BackupRoute
 @Serializable data object AboutRoute
+@Serializable data object UpdatesRoute
 @Serializable data object AppearanceSettingsRoute
 @Serializable data object AudioSettingsRoute
 @Serializable data object TimerSettingsRoute

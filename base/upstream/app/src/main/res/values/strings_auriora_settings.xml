@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_system">App and updates</string>
+    <string name="settings_updates_hint">GitHub, release notes, download and installation</string>
+    <string name="about_maintainer">Adapted and maintained by Nicolás Rivas (@KoalaSan)</string>
+    <string name="about_maintainer_detail">Independent Auriora adaptation and maintenance</string>
+    <string name="about_credits">Credits and origin</string>
+    <string name="about_upstream_kalarm">Based on KoalaSan/Kalarm</string>
+    <string name="about_upstream_wakenudge">WakeNudge upstream</string>
+    <string name="about_upstream_copyright">Original copyright © 2026 riyadm and contributors</string>
+    <string name="about_upstream_license">Apache-2.0; original attribution and license retained</string>
+    <string name="update_installed_version">Version %1$s (build %2$d)</string>
+    <string name="update_transfer_resolving">Checking release metadata…</string>
+    <string name="update_transfer_downloading">Downloading %1$s</string>
+    <string name="update_transfer_bytes">%1$s of %2$s · %3$d%%</string>
+    <string name="update_transfer_verifying">Verifying the APK, package and signature…</string>
+    <string name="update_transfer_ready">Version %1$s is ready to install</string>
+    <string name="update_transfer_ready_detail">Download verified. Android will ask you to confirm installation; your alarms and app data remain in the existing installation.</string>
+    <string name="update_transfer_connection">Could not complete the download from GitHub. Check your connection and retry.</string>
+    <string name="update_transfer_integrity">The update did not pass verification. Nothing was installed.</string>
+    <string name="update_transfer_space">Not enough internal storage to download the update. Free some space and retry.</string>
+    <string name="update_transfer_changed">The release changed or is no longer available. Check now for the latest version.</string>
+    <string name="update_transfer_installer">Could not open the Android installer. Retry when you are ready.</string>
+    <string name="update_transfer_cancelled">Download cancelled. Nothing was installed.</string>
+    <string name="update_retry">Retry download</string>
+    <string name="update_install">Install</string>
+    <string name="update_close_panel">Close panel</string>
+    <string name="update_allow_install_title">Allow installation</string>
+    <string name="update_allow_install_body">Allow Auriora to install updates in Android settings. Return here and tap Install; nothing is installed without confirmation.</string>
+    <string name="update_open_settings">Open settings</string>
+</resources>

@@ -102,6 +102,8 @@ import com.riyadm.wakenudge.ui.theme.WakeMotion
 import com.riyadm.wakenudge.ui.theme.WakeNudgeTheme
 import com.riyadm.wakenudge.ui.timer.TimerScreen
 import com.riyadm.wakenudge.ui.update.UpdatePromptHost
+import com.riyadm.wakenudge.ui.update.UpdatesScreen
+import com.riyadm.wakenudge.ui.nav.UpdatesRoute
 import kotlin.reflect.KClass
 
 private enum class TopLevel(val route: Any, val routeClass: KClass<*>, val label: Int, val icon: ImageVector) {
@@ -261,6 +263,7 @@ private fun AppNavHost(nav: NavHostController) {
                     appearance = dropUnlessResumed { nav.navigate(AppearanceSettingsRoute) },
                     audio = dropUnlessResumed { nav.navigate(AudioSettingsRoute) },
                     timers = dropUnlessResumed { nav.navigate(TimerSettingsRoute) },
+                    updates = dropUnlessResumed { nav.navigate(UpdatesRoute) },
                 ),
             )
         }
@@ -268,6 +271,7 @@ private fun AppNavHost(nav: NavHostController) {
         composable<GroupsRoute> { GroupsScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
         composable<ExceptionsRoute> { ExceptionsScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
         composable<AboutRoute> { AboutScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
+        composable<UpdatesRoute> { UpdatesScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
         composable<HealthRoute> { HealthScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
         composable<ProtectionRoute> { ProtectionScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
         composable<BackupRoute> { BackupScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
