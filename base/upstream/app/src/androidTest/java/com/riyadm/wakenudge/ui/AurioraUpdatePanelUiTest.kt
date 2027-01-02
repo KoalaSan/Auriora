@@ -94,7 +94,7 @@ class AurioraUpdatePanelUiTest {
         hilt.inject()
         val retry = AtomicInteger()
         compose.setContent { WakeNudgeTheme {
-            Column { TransferContent(SuiteUpdates.Transfer.Failed(SuiteUpdates.Failure.INTEGRITY), release, {}, {}, { retry.incrementAndGet() }) }
+            Column { TransferContent(SuiteUpdates.Transfer.Failed(SuiteUpdates.Failure.INVALID), release, {}, {}, { retry.incrementAndGet() }) }
         } }
         compose.onNodeWithText("The update did not pass verification. Nothing was installed.").assertIsDisplayed()
         compose.onNodeWithText("Retry download").performClick()
