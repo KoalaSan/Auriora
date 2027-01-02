@@ -1,0 +1,81 @@
+name: Verify Auriora signed upgrade (test only)
+on:
+  push:
+    branches:
+      - qa/auriora-1.0.2-signed-upgrade
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require authorized source and signing workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/KoalaSan/Auriora/actions/runs/53308193235 | jq -e --arg sha "969437b7394ab09ac43c031cb76c2150fddfcb2a" '.status=="completed" and .conclusion=="success" and .head_branch=="main" and .head_sha==$sha and .path==".github/workflows/release-candidate.yml"'
+      - name: Obtain exact signed candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: Auriora-signed-candidate-1.0.2
+          run-id: 53308193235
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Obtain prior stable APK from GitHub
+        run: |
+          set -euo pipefail
+          mkdir previous upgrade-evidence
+          base=https://github.com/KoalaSan/Auriora/releases/download/v1.0.1
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 "$base/Auriora-1.0.1.apk" -o previous/Auriora-1.0.1.apk
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 "$base/update.json" -o previous/update.json
+          printf '%s  %s\n' 0e4776affd40a2bcd92b59791fe1fa69cf4fde81f3b0d51a01f72cd70e596d95 previous/Auriora-1.0.1.apk 569b826ba5290e8e5445596325174e6d7ffcef305066153bc00f8ceb7f2074bc previous/update.json | sha256sum -c -
+          (cd candidate && sha256sum -c SHA256SUMS.txt)
+      - name: Verify actual APKs, metadata, signer and launcher resources
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;37.0.0"
+          bt="$ANDROID_HOME/build-tools/37.0.0"
+          python3 - <<'PY'
+          import json,hashlib,pathlib
+          for folder,version,code in [('previous','1.0.1',2),('candidate','1.0.2',3)]:
+              root=pathlib.Path(folder); data=json.loads((root/'update.json').read_text())
+              assert data['packageName']=='es.koalasan.auriora' and data['versionCode']==code and data['versionName']==version
+              path=root/f'Auriora-{version}.apk'
+              assert data['apkName']==path.name and data['sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
+          PY
+          for item in "previous/Auriora-1.0.1.apk 2 1.0.1" "candidate/Auriora-1.0.2.apk 3 1.0.2"; do
+            read -r apk code version <<< "$item"
+            "$bt/apksigner" verify --verbose --print-certs "$apk" > "upgrade-evidence/$version-cert.txt"
+            test "$(sed -nE 's/^.*certificate SHA-256 digest: ([0-9a-f]{64})$/\1/p' "upgrade-evidence/$version-cert.txt" | sort -u)" = "4a072f1539c53c7ec4612506854b1c8f3926f31c1334d84ff589ee6f5b74557e"
+            "$bt/aapt2" dump badging "$apk" > "upgrade-evidence/$version-package.txt"
+            grep -F "package: name='es.koalasan.auriora' versionCode='$code' versionName='$version'" "upgrade-evidence/$version-package.txt"
+            ! grep -q '^application-debuggable' "upgrade-evidence/$version-package.txt"
+          done
+          "$bt/aapt2" dump xmltree candidate/Auriora-1.0.2.apk --file AndroidManifest.xml > upgrade-evidence/manifest.txt
+          "$bt/aapt2" dump resources candidate/Auriora-1.0.2.apk > upgrade-evidence/resources.txt
+          grep -F 'mipmap/auriora_nocturne_round' upgrade-evidence/resources.txt
+          grep -F 'drawable/auriora_nocturne_mono' upgrade-evidence/resources.txt
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install prior APK, create synthetic alarm, replace with candidate, inspect actual UI
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: python3 tools/verify_auriora_signed_upgrade.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Auriora-1.0.2-signed-upgrade-evidence
+          path: upgrade-evidence/
+          if-no-files-found: warn
+          retention-days: 7
